@@ -51,7 +51,7 @@ const Services = () => {
           {/* Section Header */}
           <motion.div variants={staggerItem} className="text-center mb-16">
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold mb-4">
-              My <span className="text-gradient">Services</span>
+              My <span className="text-gradient-premium">Services</span>
             </h2>
             <p className="text-dark-300 text-lg max-w-2xl mx-auto">
               Comprehensive digital marketing solutions tailored to elevate your
@@ -73,30 +73,31 @@ const Services = () => {
                   className="group relative"
                 >
                   {/* Card */}
-                  <div className="glass glass-hover rounded-2xl p-8 h-full relative overflow-hidden">
+                  <div className="glass-card rounded-3xl p-8 h-full relative overflow-hidden group-hover:bg-dark-800/80 transition-colors duration-500 border border-white/5 group-hover:border-primary-500/30">
                     {/* Gradient overlay on hover */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-primary-500/0 via-secondary-500/0 to-accent-500/0 group-hover:from-primary-500/10 group-hover:via-secondary-500/10 group-hover:to-accent-500/10 transition-all duration-500 rounded-2xl" />
+                    <div className="absolute inset-0 bg-gradient-to-br from-primary-500/0 via-secondary-500/0 to-accent-500/0 group-hover:from-primary-500/5 group-hover:via-secondary-500/5 group-hover:to-accent-500/5 transition-all duration-500" />
 
                     <div className="relative z-10">
                       {/* Icon */}
                       <motion.div
-                        className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary-500/20 to-secondary-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300"
-                        whileHover={{ rotate: 360 }}
-                        transition={{ duration: 0.6 }}
+                        className="w-16 h-16 rounded-2xl bg-dark-900 border border-white/10 flex items-center justify-center mb-8 group-hover:border-primary-500/50 group-hover:shadow-[0_0_30px_-5px_var(--primary)] transition-all duration-500"
+                        whileHover={{ rotate: 15, scale: 1.1 }}
                       >
-                        {Icon && <Icon className="w-8 h-8 text-primary-400" />}
+                        {Icon && (
+                          <Icon className="w-8 h-8 text-dark-200 group-hover:text-primary-400 transition-colors duration-300" />
+                        )}
                       </motion.div>
 
                       {/* Content */}
-                      <h3 className="text-xl font-display font-bold text-dark-50 mb-3 group-hover:text-gradient transition-all">
+                      <h3 className="text-2xl font-display font-bold text-dark-50 mb-4 group-hover:text-primary-400 transition-colors">
                         {service.title}
                       </h3>
-                      <p className="text-dark-300 leading-relaxed">
+                      <p className="text-dark-300 leading-relaxed text-lg">
                         {service.description}
                       </p>
 
                       {/* Decorative corner */}
-                      <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-accent-500/20 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                      <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-gradient-to-br from-primary-500/10 to-transparent rounded-full blur-2xl group-hover:bg-primary-500/20 transition-all duration-500" />
                     </div>
                   </div>
 

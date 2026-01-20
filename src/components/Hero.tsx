@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowDown, Sparkles } from "lucide-react";
 import { PERSONAL_INFO } from "../utils/constants";
-import { staggerContainer, staggerItem, floating } from "../utils/animations";
+import { staggerContainer, staggerItem } from "../utils/animations";
 
 const Hero = () => {
   return (
@@ -9,43 +9,39 @@ const Hero = () => {
       id="home"
       className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20"
     >
-      {/* Animated Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-dark-900 via-dark-800 to-dark-900">
-        {/* Gradient Orbs */}
-        <motion.div
-          variants={floating}
-          animate="animate"
-          className="absolute top-20 left-10 w-72 h-72 bg-primary-500/20 rounded-full blur-3xl"
-        />
-        <motion.div
-          variants={floating}
-          animate="animate"
-          transition={{ delay: 1 }}
-          className="absolute bottom-20 right-10 w-96 h-96 bg-secondary-500/20 rounded-full blur-3xl"
-        />
-        <motion.div
-          variants={floating}
-          animate="animate"
-          transition={{ delay: 2 }}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-accent-500/20 rounded-full blur-3xl"
-        />
+      {/* Video Background */}
+      <div className="absolute inset-0 bg-dark-950">
+        <div className="absolute inset-0 bg-noise opacity-30 pointer-events-none z-10"></div>
+        <div className="absolute inset-0 z-0">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            className="w-full h-full object-cover opacity-40"
+          >
+            <source src="/social-media.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div className="absolute inset-0  z-0"></div>
       </div>
 
       {/* Content */}
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           animate="visible"
-          className="max-w-4xl mx-auto text-center"
+          className="max-w-5xl mx-auto text-center"
         >
           {/* Badge */}
           <motion.div
             variants={staggerItem}
-            className="inline-flex items-center gap-2 px-4 py-2 glass rounded-full mb-6"
+            className="inline-flex items-center gap-2 px-3 py-1.5 glass-card rounded-full mb-6 border-primary-500/30"
           >
-            <Sparkles className="w-4 h-4 text-accent-400" />
-            <span className="text-sm font-medium text-dark-100">
+            <Sparkles className="w-3 h-3 text-primary-400" />
+            <span className="text-xs font-bold uppercase tracking-wider text-dark-100">
               Available for Projects
             </span>
           </motion.div>
@@ -53,15 +49,18 @@ const Hero = () => {
           {/* Main Heading */}
           <motion.h1
             variants={staggerItem}
-            className="text-5xl sm:text-6xl lg:text-7xl font-display font-bold mb-6"
+            className="text-5xl sm:text-6xl lg:text-8xl font-display font-black mb-4 leading-tight tracking-tight"
           >
-            Hi, I'm <span className="text-gradient">{PERSONAL_INFO.name}</span>
+            Hi, I'm{" "}
+            <span className="text-gradient-premium block mt-1">
+              {PERSONAL_INFO.name}
+            </span>
           </motion.h1>
 
           {/* Subtitle */}
           <motion.p
             variants={staggerItem}
-            className="text-xl sm:text-2xl lg:text-3xl font-medium text-dark-200 mb-8"
+            className="text-lg sm:text-xl lg:text-2xl font-medium text-dark-200 mb-6"
           >
             {PERSONAL_INFO.title}
           </motion.p>
@@ -69,7 +68,7 @@ const Hero = () => {
           {/* Description */}
           <motion.p
             variants={staggerItem}
-            className="text-base sm:text-lg text-dark-300 max-w-2xl mx-auto mb-10 leading-relaxed"
+            className="text-sm sm:text-base text-dark-300 max-w-2xl mx-auto mb-8 leading-relaxed"
           >
             Transforming brands through strategic social media management and
             data-driven digital marketing campaigns that deliver real results.
@@ -78,7 +77,7 @@ const Hero = () => {
           {/* CTA Buttons */}
           <motion.div
             variants={staggerItem}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
+            className="flex flex-row items-center justify-center gap-4"
           >
             <motion.a
               href="#portfolio"
@@ -88,7 +87,7 @@ const Hero = () => {
                   .querySelector("#portfolio")
                   ?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="px-8 py-4 bg-gradient-primary text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all text-lg"
+              className="px-6 py-3 bg-gradient-primary text-white rounded-full font-semibold shadow-lg hover-lift text-base"
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -102,7 +101,7 @@ const Hero = () => {
                   .querySelector("#contact")
                   ?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="px-8 py-4 glass glass-hover text-dark-50 rounded-full font-semibold transition-all text-lg"
+              className="px-6 py-3 glass glass-hover text-dark-50 rounded-full font-semibold hover-lift text-base"
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
             >

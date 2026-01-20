@@ -145,3 +145,28 @@ export const pageTransition: Variants = {
     },
   },
 };
+
+// Reveal animation
+export const reveal: Variants = {
+  hidden: { opacity: 0, clipPath: "inset(0 100% 0 0)" },
+  visible: {
+    opacity: 1,
+    clipPath: "inset(0 0 0 0)",
+    transition: {
+      duration: 0.8,
+      ease: "circOut",
+    },
+  },
+};
+
+// Hover glow animation
+export const hoverGlow: Variants = {
+  initial: { boxShadow: "0 0 0 rgba(0,0,0,0)" },
+  hover: {
+    boxShadow: "0 0 20px rgba(244, 63, 94, 0.6)", // Primary color glow
+    transition: {
+      duration: 0.3,
+      ease: "easeInOut",
+    },
+  },
+};
