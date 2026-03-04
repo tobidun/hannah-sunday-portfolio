@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Pagination, Navigation } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
+import "swiper/css/navigation";
 import { PORTFOLIO_ITEMS } from "../utils/constants";
 import { staggerContainer, staggerItem } from "../utils/animations";
 
@@ -82,29 +87,78 @@ const Portfolio = () => {
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.4, delay: index * 0.1 }}
                   className="group relative cursor-pointer"
-                  onClick={() => setSelectedProject(item)}
+                  onClick={(e) => {
+                    const target = e.target as HTMLElement;
+                    if (
+                      target.closest(".swiper-button-next") ||
+                      target.closest(".swiper-button-prev") ||
+                      target.closest(".swiper-pagination")
+                    ) {
+                      return;
+                    }
+                    setSelectedProject(item);
+                  }}
                 >
                   <div className="glass-card rounded-3xl overflow-hidden h-full border border-white/5 group-hover:border-primary-500/30 transition-colors duration-500 relative">
                     {/* Image Area */}
-                    <div className="relative aspect-[4/3] bg-dark-900 overflow-hidden">
-                      <div className="absolute inset-0 bg-gradient-to-br from-primary-500/10 via-secondary-500/10 to-accent-500/10 group-hover:scale-110 transition-transform duration-700" />
-
-                      {/* Typography Placeholder */}
-                      <div className="absolute inset-0 flex items-center justify-center p-8">
-                        <h3 className="text-4xl sm:text-5xl font-display font-black text-white/5 group-hover:text-white/20 transition-colors duration-500 text-center leading-tight">
-                          {item.title}
-                        </h3>
-                      </div>
+                    <div className="relative aspect-[4/5] sm:aspect-[4/3] bg-dark-900 overflow-hidden">
+                      {item.images && item.images.length > 0 ? (
+                        <Swiper
+                          modules={[Pagination, Navigation]}
+                          pagination={{ clickable: true }}
+                          navigation={{
+                            prevEl: `.prev-${item.id}`,
+                            nextEl: `.next-${item.id}`,
+                          }}
+                          spaceBetween={0}
+                          slidesPerView={1}
+                          breakpoints={{
+                            768: {
+                              allowTouchMove: false,
+                            },
+                            0: {
+                              allowTouchMove: true,
+                            },
+                          }}
+                          className="w-full h-full absolute inset-0 z-0"
+                        >
+                          {item.images.map((img, idx) => (
+                            <SwiperSlide key={idx} className="w-full h-full">
+                              <img
+                                src={img}
+                                alt={`${item.title} ${idx + 1}`}
+                                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700"
+                              />
+                            </SwiperSlide>
+                          ))}
+                          <button
+                            className={`swiper-button-prev prev-${item.id} !w-8 !h-8 sm:!w-10 sm:!h-10`}
+                          >
+                            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+                          </button>
+                          <button
+                            className={`swiper-button-next next-${item.id} !w-8 !h-8 sm:!w-10 sm:!h-10`}
+                          >
+                            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+                          </button>
+                        </Swiper>
+                      ) : item.image ? (
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          className="absolute inset-0 w-full h-full object-contain group-hover:scale-105 transition-all duration-700"
+                        />
+                      ) : null}
 
                       {/* Overlay Content */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/80 to-transparent flex flex-col justify-end p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-dark-950 via-dark-950/80 to-transparent flex flex-col justify-end p-6 sm:p-8 pt-24 transition-transform duration-500 z-10 pointer-events-none">
                         <div className="text-sm font-bold text-primary-400 mb-2 tracking-wider uppercase">
                           {item.category}
                         </div>
                         <h3 className="text-2xl font-display font-bold text-white mb-2 group-hover:text-gradient-premium transition-all">
                           {item.title}
                         </h3>
-                        <div className="flex flex-wrap gap-2 mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                        <div className="flex flex-wrap gap-2 mt-4 transition-opacity duration-500 delay-100">
                           {item.tags.slice(0, 3).map((tag) => (
                             <span
                               key={tag}
@@ -138,38 +192,102 @@ const Portfolio = () => {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="glass rounded-3xl max-w-2xl w-full p-8 relative"
+              className="glass rounded-3xl max-w-5xl w-full p-8 relative max-h-[90vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Close Button */}
               <button
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 p-2 glass glass-hover rounded-full"
+                className="absolute top-4 right-4 z-10 p-2 glass glass-hover rounded-full"
               >
                 <X className="w-5 h-5" />
               </button>
 
               {/* Content */}
-              <div className="text-sm text-primary-400 font-medium mb-2">
-                {selectedProject.category}
-              </div>
-              <h3 className="text-3xl font-display font-bold text-gradient mb-4">
-                {selectedProject.title}
-              </h3>
-              <p className="text-dark-200 leading-relaxed mb-6">
-                {selectedProject.description}
-              </p>
+              <div className="grid md:grid-cols-2 gap-8 items-start mt-4">
+                <div className="order-2 md:order-1">
+                  <div className="text-sm text-primary-400 font-medium mb-2">
+                    {selectedProject.category}
+                  </div>
+                  <h3 className="text-3xl font-display font-bold text-gradient mb-4">
+                    {selectedProject.title}
+                  </h3>
+                  <p className="text-dark-200 leading-relaxed mb-6">
+                    {selectedProject.description}
+                  </p>
 
-              {/* Tags */}
-              <div className="flex flex-wrap gap-2">
-                {selectedProject.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-4 py-2 glass text-dark-200 text-sm rounded-full"
-                  >
-                    {tag}
-                  </span>
-                ))}
+                  {/* Tags */}
+                  <div className="flex flex-wrap gap-2">
+                    {selectedProject.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-4 py-2 glass text-dark-200 text-sm rounded-full"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Media */}
+                <div className="order-1 md:order-2 w-full space-y-6">
+                  {selectedProject.video && (
+                    <div className="w-full rounded-2xl overflow-hidden glass p-2">
+                      <video
+                        src={selectedProject.video}
+                        controls
+                        autoPlay
+                        muted
+                        loop
+                        className="w-full h-auto rounded-xl max-h-[40vh] object-contain bg-black/50"
+                      />
+                    </div>
+                  )}
+
+                  {selectedProject.images &&
+                  selectedProject.images.length > 0 ? (
+                    <div className="w-full rounded-2xl overflow-hidden glass p-2">
+                      <Swiper
+                        modules={[Pagination, Navigation]}
+                        pagination={{ clickable: true }}
+                        navigation={{
+                          prevEl: ".modal-prev",
+                          nextEl: ".modal-next",
+                        }}
+                        spaceBetween={10}
+                        slidesPerView={1}
+                        className="w-full rounded-xl bg-black/50 aspect-[4/3]"
+                      >
+                        {selectedProject.images.map((img, idx) => (
+                          <SwiperSlide
+                            key={idx}
+                            className="flex items-center justify-center"
+                          >
+                            <img
+                              src={img}
+                              alt={`${selectedProject.title} ${idx + 1}`}
+                              className="w-full h-full object-contain"
+                            />
+                          </SwiperSlide>
+                        ))}
+                        <button className="swiper-button-prev modal-prev !w-10 !h-10">
+                          <ChevronLeft className="w-6 h-6" />
+                        </button>
+                        <button className="swiper-button-next modal-next !w-10 !h-10">
+                          <ChevronRight className="w-6 h-6" />
+                        </button>
+                      </Swiper>
+                    </div>
+                  ) : selectedProject.image ? (
+                    <div className="w-full rounded-2xl overflow-hidden glass p-2">
+                      <img
+                        src={selectedProject.image}
+                        alt={selectedProject.title}
+                        className="w-full aspect-[4/3] object-cover rounded-xl"
+                      />
+                    </div>
+                  ) : null}
+                </div>
               </div>
             </motion.div>
           </motion.div>

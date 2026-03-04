@@ -55,43 +55,47 @@ export const SERVICES = [
   },
 ];
 
-// Portfolio/Projects
-export const PORTFOLIO_ITEMS = [
+export interface PortfolioItem {
+  id: number;
+  title: string;
+  category: string;
+  description: string;
+  image?: string;
+  images?: string[];
+  video?: string;
+  tags: string[];
+}
+
+export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
     id: 1,
-    title: "Brand Launch Campaign",
-    category: "Social Media",
+    title: "Anli",
+    category: "Brand Management",
     description:
-      "Successfully launched a new brand on social media, achieving 10K+ followers in the first month.",
-    image: "/portfolio/project1.jpg",
-    tags: ["Instagram", "Facebook", "Content Creation"],
+      "Successfully launched and managed Anli's social presence and brand identity.",
+    images: [
+      "https://res.cloudinary.com/dwumyjict/image/upload/v1772623397/IMG_0498_qjiunf.jpg",
+      "https://res.cloudinary.com/dwumyjict/image/upload/v1772623405/IMG_1985_w52pyy.jpg",
+    ],
+    video:
+      "https://res.cloudinary.com/dwumyjict/video/upload/v1772623897/IMG_1986_rtgg8d.mov",
+    tags: ["Brand Launch", "Social Media Management", "Content Creation"],
   },
   {
     id: 2,
-    title: "E-commerce Growth Strategy",
-    category: "Digital Marketing",
+    title: "Sage",
+    category: "Social Media Strategy",
     description:
-      "Implemented a comprehensive digital marketing strategy that increased online sales by 150%.",
-    image: "/portfolio/project2.jpg",
-    tags: ["SEO", "Paid Ads", "Email Marketing"],
-  },
-  {
-    id: 3,
-    title: "Influencer Collaboration",
-    category: "Campaign Management",
-    description:
-      "Coordinated influencer partnerships that reached over 500K impressions and drove significant engagement.",
-    image: "/portfolio/project3.jpg",
-    tags: ["Influencer Marketing", "Campaign Strategy"],
-  },
-  {
-    id: 4,
-    title: "Content Calendar Development",
-    category: "Content Strategy",
-    description:
-      "Created and executed a 3-month content calendar that doubled engagement rates across all platforms.",
-    image: "/portfolio/project4.jpg",
-    tags: ["Content Planning", "Social Media"],
+      "Executed a comprehensive content strategy for Sage, driving significant engagement.",
+    images: [
+      "https://res.cloudinary.com/dwumyjict/image/upload/v1772623409/IMG_0503_hedcvf.jpg",
+      "https://res.cloudinary.com/dwumyjict/image/upload/v1772623398/IMG_0500_djixnj.jpg",
+      "https://res.cloudinary.com/dwumyjict/image/upload/v1772623401/IMG_0501_gtxwsp.jpg",
+      "https://res.cloudinary.com/dwumyjict/image/upload/v1772623398/IMG_0502_jbmj5t.jpg",
+    ],
+    video:
+      "https://res.cloudinary.com/dwumyjict/video/upload/v1772623751/IMG_0499_meo7ej.mp4",
+    tags: ["Content Strategy", "Digital Marketing", "Brand Identity"],
   },
 ];
 
@@ -123,6 +127,7 @@ export const SOCIAL_LINKS = [
 export const NAV_LINKS = [
   { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
+  { name: "Skills", href: "#skills" },
   { name: "Services", href: "#services" },
   { name: "Portfolio", href: "#portfolio" },
   { name: "Contact", href: "#contact" },
@@ -131,19 +136,44 @@ export const NAV_LINKS = [
 // Stats/Achievements
 export const STATS = [
   {
-    value: "50+",
+    value: "10+",
     label: "Projects Completed",
   },
   {
-    value: "30+",
+    value: "5+",
     label: "Happy Clients",
   },
   {
-    value: "5+",
+    value: "2+",
     label: "Years Experience",
   },
   {
-    value: "100K+",
+    value: "10K+",
     label: "Reach Generated",
   },
+];
+
+// Skills
+export const SKILLS = [
+  "Social Media Strategy",
+  "Content Creation",
+  "Digital Marketing",
+  "Brand Management",
+  "Ad Campaign Optimization",
+  "Community Engagement",
+  "Analytics & Insights",
+  "Visual Storytelling",
+];
+
+// Tools
+export const TOOLS = [
+  "CapCut",
+  "Canva",
+  "Meta Business Suite",
+  "TikTok Ads Manager",
+  "Slack",
+  "Google Drive",
+  "Google Sheets",
+  "Instagram Insights",
+  "Facebook Business Manager",
 ];
