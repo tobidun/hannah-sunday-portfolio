@@ -6,10 +6,17 @@ import Services from "./components/Services";
 import Portfolio from "./components/Portfolio";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import Admin from "./components/Admin";
+import { ContentProvider } from "./context/ContentContext";
 
 function App() {
+  if (window.location.pathname.startsWith("/admin")) {
+    return <Admin />;
+  }
+
   return (
-    <div className="min-h-screen">
+    <ContentProvider>
+      <div className="min-h-screen">
       <Navbar />
       <main>
         <Hero />
@@ -20,7 +27,8 @@ function App() {
         <Contact />
       </main>
       <Footer />
-    </div>
+      </div>
+    </ContentProvider>
   );
 }
 

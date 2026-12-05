@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
 import { MapPin, Mail, Phone } from "lucide-react";
-import { PERSONAL_INFO, STATS } from "../utils/constants";
 import { staggerContainer, staggerItem, scaleIn } from "../utils/animations";
+import { useContent } from "../context/ContentContext";
 
 const About = () => {
+  const { personal, about, stats } = useContent();
   return (
     <section id="about" className="py-20 lg:py-32 relative overflow-hidden">
       {/* Background Elements */}
@@ -38,35 +39,35 @@ const About = () => {
                 <div className="relative glass rounded-3xl p-8 h-full flex flex-col justify-center items-center text-center">
                   <div className="w-32 h-32 bg-gradient-primary rounded-full flex items-center justify-center mb-6">
                     <span className="text-5xl font-display font-bold text-white">
-                      {PERSONAL_INFO.name
+                      {personal.name
                         .split(" ")
                         .map((n) => n[0])
                         .join("")}
                     </span>
                   </div>
                   <h3 className="text-2xl font-display font-bold text-gradient mb-2">
-                    {PERSONAL_INFO.name}
+                    {personal.name}
                   </h3>
-                  <p className="text-dark-300 mb-6">{PERSONAL_INFO.title}</p>
+                  <p className="text-dark-300 mb-6">{personal.title}</p>
 
                   {/* Contact Info */}
                   <div className="space-y-3 w-full">
                     <div className="flex items-center justify-center gap-3 text-sm text-dark-200">
                       <MapPin className="w-4 h-4 text-primary-400" />
-                      <span>{PERSONAL_INFO.location}</span>
+                      <span>{personal.location}</span>
                     </div>
                     <div className="flex items-center justify-center gap-3 text-sm text-dark-200">
                       <Mail className="w-4 h-4 text-secondary-400" />
                       <a
-                        href={`mailto:${PERSONAL_INFO.email}`}
+                        href={`mailto:${personal.email}`}
                         className="hover:text-secondary-400 transition-colors"
                       >
-                        {PERSONAL_INFO.email}
+                        {personal.email}
                       </a>
                     </div>
                     <div className="flex items-center justify-center gap-3 text-sm text-dark-200">
                       <Phone className="w-4 h-4 text-accent-400" />
-                      <span>{PERSONAL_INFO.phone1}</span>
+                      <span>{personal.phone1}</span>
                     </div>
                   </div>
                 </div>
@@ -77,13 +78,13 @@ const About = () => {
             <motion.div variants={staggerItem} className="space-y-8">
               <div>
                 <h3 className="text-2xl font-display font-bold mb-4 text-dark-50">
-                  Passionate About Digital Excellence
+                  {about.heading}
                 </h3>
                 <p className="text-dark-300 leading-relaxed mb-4">
-                  {PERSONAL_INFO.bio}
+                  {about.bio}
                 </p>
                 <p className="text-dark-300 leading-relaxed">
-                  Based in {PERSONAL_INFO.location}, I work with clients
+                  Based in {personal.location}, I work with clients
                   globally to create impactful digital experiences that drive
                   growth and engagement.
                 </p>
@@ -91,7 +92,7 @@ const About = () => {
 
               {/* Stats Grid */}
               <div className="grid grid-cols-2 gap-4">
-                {STATS.map((stat, index) => (
+                {stats.map((stat, index) => (
                   <motion.div
                     key={stat.label}
                     variants={scaleIn}

@@ -11,24 +11,24 @@
 
 @layer base {
   :root {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --background: 210 30% 96%;
+    --foreground: 222.2 47.4% 11.2%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 47.4% 11.2%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 47.4% 11.2%;
     --primary: 343 87% 56%; /* #f43f5e */
     --primary-foreground: 210 40% 98%;
     --secondary: 199 89% 48%; /* #0ea5e9 */
     --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
     --accent: 262 83% 58%; /* #a855f7 */
     --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
     --ring: 343 87% 56%;
   }
 
@@ -45,22 +45,11 @@
     margin: 0;
     min-width: 320px;
     background-image:
-      radial-gradient(at 0% 0%, hsla(343, 87%, 56%, 0.15) 0px, transparent 50%),
-      radial-gradient(
-        at 100% 0%,
-        hsla(199, 89%, 48%, 0.15) 0px,
-        transparent 50%
-      ),
-      radial-gradient(
-        at 100% 100%,
-        hsla(262, 83%, 58%, 0.15) 0px,
-        transparent 50%
-      ),
-      radial-gradient(
-        at 0% 100%,
-        hsla(343, 87%, 56%, 0.15) 0px,
-        transparent 50%
-      );
+      radial-gradient(at 0% 0%, hsla(343, 87%, 56%, 0.08) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, hsla(199, 89%, 48%, 0.08) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(262, 83%, 58%, 0.06) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, hsla(343, 87%, 56%, 0.06) 0px, transparent 50%);
+    background-color: hsl(210 30% 96%);
     background-attachment: fixed;
   }
 }
@@ -87,15 +76,15 @@
   }
 
   .glass {
-    @apply bg-white/5 backdrop-blur-lg border border-white/10;
+    @apply bg-white/75 backdrop-blur-lg border border-slate-200/80;
   }
 
   .glass-card {
-    @apply bg-black/40 backdrop-blur-md border border-white/10 shadow-xl;
+    @apply bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-lg shadow-slate-200/60;
   }
 
   .glass-hover {
-    @apply hover:bg-white/10 transition-all duration-300;
+    @apply hover:bg-slate-50 transition-all duration-300;
   }
 
   .hover-lift {

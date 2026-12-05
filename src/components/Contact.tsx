@@ -9,8 +9,8 @@ import {
   Facebook,
   Send,
 } from "lucide-react";
-import { PERSONAL_INFO, SOCIAL_LINKS } from "../utils/constants";
 import { staggerContainer, staggerItem, scaleIn } from "../utils/animations";
+import { useContent } from "../context/ContentContext";
 
 const iconMap: Record<string, any> = {
   Linkedin,
@@ -20,6 +20,7 @@ const iconMap: Record<string, any> = {
 };
 
 const Contact = () => {
+  const { personal, social_links } = useContent();
   return (
     <section id="contact" className="py-20 lg:py-32 relative overflow-hidden">
       {/* Background */}
@@ -82,7 +83,7 @@ const Contact = () => {
                 <div className="space-y-6">
                   {/* Email */}
                   <motion.a
-                    href={`mailto:${PERSONAL_INFO.email}`}
+                    href={`mailto:${personal.email}`}
                     variants={scaleIn}
                     whileHover={{ x: 10 }}
                     className="flex items-start gap-4 glass glass-hover rounded-2xl p-6 group"
@@ -93,14 +94,14 @@ const Contact = () => {
                     <div>
                       <div className="text-sm text-dark-400 mb-1">Email</div>
                       <div className="text-dark-100 font-medium">
-                        {PERSONAL_INFO.email}
+                        {personal.email}
                       </div>
                     </div>
                   </motion.a>
 
                   {/* Phone 1 */}
                   <motion.a
-                    href={`tel:${PERSONAL_INFO.phone1}`}
+                    href={`tel:${personal.phone1}`}
                     variants={scaleIn}
                     whileHover={{ x: 10 }}
                     className="flex items-start gap-4 glass glass-hover rounded-2xl p-6 group"
@@ -111,14 +112,14 @@ const Contact = () => {
                     <div>
                       <div className="text-sm text-dark-400 mb-1">Phone</div>
                       <div className="text-dark-100 font-medium">
-                        {PERSONAL_INFO.phone1}
+                        {personal.phone1}
                       </div>
                     </div>
                   </motion.a>
 
                   {/* Phone 2 */}
                   <motion.a
-                    href={`tel:${PERSONAL_INFO.phone2}`}
+                    href={`tel:${personal.phone2}`}
                     variants={scaleIn}
                     whileHover={{ x: 10 }}
                     className="flex items-start gap-4 glass glass-hover rounded-2xl p-6 group"
@@ -131,7 +132,7 @@ const Contact = () => {
                         Alternative Phone
                       </div>
                       <div className="text-dark-100 font-medium">
-                        {PERSONAL_INFO.phone2}
+                        {personal.phone2}
                       </div>
                     </div>
                   </motion.a>
@@ -147,7 +148,7 @@ const Contact = () => {
                     <div>
                       <div className="text-sm text-dark-400 mb-1">Location</div>
                       <div className="text-dark-100 font-medium">
-                        {PERSONAL_INFO.location}
+                        {personal.location}
                       </div>
                     </div>
                   </motion.div>
@@ -160,7 +161,7 @@ const Contact = () => {
                   Connect With Me
                 </h3>
                 <div className="flex gap-4">
-                  {SOCIAL_LINKS.map((social) => {
+                  {social_links.map((social) => {
                     const Icon = iconMap[social.icon];
                     return (
                       <motion.a
@@ -212,7 +213,7 @@ const Contact = () => {
 
                   <div className="space-y-4">
                     <motion.a
-                      href={`mailto:${PERSONAL_INFO.email}`}
+                      href={`mailto:${personal.email}`}
                       className="block w-full px-8 py-4 bg-gradient-primary text-white text-center rounded-full font-semibold shadow-lg hover:shadow-xl transition-all"
                       whileHover={{ scale: 1.05, y: -2 }}
                       whileTap={{ scale: 0.95 }}
@@ -220,7 +221,7 @@ const Contact = () => {
                       Send an Email
                     </motion.a>
                     <motion.a
-                      href={`tel:${PERSONAL_INFO.phone1}`}
+                      href={`tel:${personal.phone1}`}
                       className="block w-full px-8 py-4 glass glass-hover text-dark-50 text-center rounded-full font-semibold transition-all"
                       whileHover={{ scale: 1.05, y: -2 }}
                       whileTap={{ scale: 0.95 }}

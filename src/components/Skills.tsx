@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
-import { SKILLS, TOOLS } from "../utils/constants";
+import { useContent } from "../context/ContentContext";
 import { staggerContainer, staggerItem } from "../utils/animations";
 import { CheckCircle2, Wrench } from "lucide-react";
 
 const Skills = () => {
+  const { skills, tools } = useContent();
   return (
     <section
       id="skills"
@@ -49,7 +50,7 @@ const Skills = () => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {SKILLS.map((skill) => (
+                {skills.map((skill) => (
                   <motion.div
                     key={skill}
                     whileHover={{ x: 5 }}
@@ -79,7 +80,7 @@ const Skills = () => {
               </div>
 
               <div className="flex flex-wrap gap-3">
-                {TOOLS.map((tool) => (
+                {tools.map((tool) => (
                   <motion.div
                     key={tool}
                     whileHover={{ scale: 1.05, y: -2 }}

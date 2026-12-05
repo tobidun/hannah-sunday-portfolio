@@ -1,17 +1,18 @@
 import { motion } from "framer-motion";
 import { ArrowDown, Sparkles } from "lucide-react";
-import { PERSONAL_INFO } from "../utils/constants";
 import { staggerContainer, staggerItem } from "../utils/animations";
+import { useContent } from "../context/ContentContext";
 
 const Hero = () => {
+  const { personal, hero } = useContent();
   return (
     <section
       id="home"
       className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20"
     >
       {/* Video Background */}
-      <div className="absolute inset-0 bg-dark-950">
-        <div className="absolute inset-0 bg-noise opacity-30 pointer-events-none z-10"></div>
+      <div className="absolute inset-0 bg-[#07111f]">
+        <div className="absolute inset-0 bg-noise opacity-20 pointer-events-none z-10"></div>
         <div className="absolute inset-0 z-0">
           <video
             autoPlay
@@ -19,12 +20,12 @@ const Hero = () => {
             loop
             playsInline
             preload="auto"
-            className="w-full h-full object-cover opacity-40"
+            className="w-full h-full object-cover opacity-50"
           >
             <source src="/social-media.mp4" type="video/mp4" />
           </video>
         </div>
-        <div className="absolute inset-0  z-0"></div>
+        <div className="absolute inset-0 z-[1] bg-gradient-to-b from-[#07111f]/70 via-[#07111f]/30 to-[#07111f]/85"></div>
       </div>
 
       {/* Content */}
@@ -42,36 +43,35 @@ const Hero = () => {
           >
             <Sparkles className="w-3 h-3 text-primary-400" />
             <span className="text-xs font-bold uppercase tracking-wider text-dark-100">
-              Available for Projects
+              {hero.badge}
             </span>
           </motion.div>
 
           {/* Main Heading */}
           <motion.h1
             variants={staggerItem}
-            className="text-5xl sm:text-6xl lg:text-8xl font-display font-black mb-4 leading-tight tracking-tight"
+            className="text-5xl sm:text-6xl lg:text-8xl font-display font-black mb-4 leading-tight tracking-tight text-white"
           >
             Hi, I'm{" "}
             <span className="text-gradient-premium block mt-1">
-              {PERSONAL_INFO.name}
+              {personal.name}
             </span>
           </motion.h1>
 
           {/* Subtitle */}
           <motion.p
             variants={staggerItem}
-            className="text-lg sm:text-xl lg:text-2xl font-medium text-dark-200 mb-6"
+            className="text-lg sm:text-xl lg:text-2xl font-medium text-slate-200 mb-6"
           >
-            {PERSONAL_INFO.title}
+            {personal.title}
           </motion.p>
 
           {/* Description */}
           <motion.p
             variants={staggerItem}
-            className="text-sm sm:text-base text-dark-300 max-w-2xl mx-auto mb-8 leading-relaxed"
+            className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed"
           >
-            Transforming brands through strategic social media management and
-            data-driven digital marketing campaigns that deliver real results.
+            {hero.description}
           </motion.p>
 
           {/* CTA Buttons */}
@@ -101,7 +101,7 @@ const Hero = () => {
                   .querySelector("#contact")
                   ?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="px-6 py-3 glass glass-hover text-dark-50 rounded-full font-semibold hover-lift text-base"
+              className="px-6 py-3 border border-white/30 bg-white/10 text-white backdrop-blur-md rounded-full font-semibold hover:bg-white/15 hover-lift text-base"
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -121,7 +121,7 @@ const Hero = () => {
         <motion.div
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
-          className="flex flex-col items-center gap-2 text-dark-400 cursor-pointer"
+          className="flex flex-col items-center gap-2 text-slate-300 cursor-pointer"
           onClick={() => {
             document
               .querySelector("#about")

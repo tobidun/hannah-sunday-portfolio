@@ -8,8 +8,8 @@ import {
   MessageCircle,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { SERVICES } from "../utils/constants";
 import { staggerContainer, staggerItem } from "../utils/animations";
+import { useContent } from "../context/ContentContext";
 
 // Icon mapping
 const iconMap: Record<string, LucideIcon> = {
@@ -22,6 +22,7 @@ const iconMap: Record<string, LucideIcon> = {
 };
 
 const Services = () => {
+  const { services } = useContent();
   return (
     <section id="services" className="py-20 lg:py-32 relative overflow-hidden">
       {/* Background */}
@@ -62,7 +63,7 @@ const Services = () => {
 
           {/* Services Grid */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-7xl mx-auto">
-            {SERVICES.map((service, index) => {
+            {services.map((service, index) => {
               const Icon = iconMap[service.icon];
 
               return (

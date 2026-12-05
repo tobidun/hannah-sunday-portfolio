@@ -6,10 +6,11 @@ import { Pagination, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
-import { PORTFOLIO_ITEMS } from "../utils/constants";
 import { staggerContainer, staggerItem } from "../utils/animations";
+import { useContent } from "../context/ContentContext";
 
 const Portfolio = () => {
+  const { portfolio: PORTFOLIO_ITEMS } = useContent();
   const [selectedProject, setSelectedProject] = useState<
     (typeof PORTFOLIO_ITEMS)[0] | null
   >(null);

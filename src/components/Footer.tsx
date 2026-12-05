@@ -1,9 +1,11 @@
 import { motion } from "framer-motion";
 import { ArrowUp, Heart } from "lucide-react";
-import { PERSONAL_INFO, NAV_LINKS } from "../utils/constants";
+import { NAV_LINKS } from "../utils/constants";
 import { fadeIn } from "../utils/animations";
+import { useContent } from "../context/ContentContext";
 
 const Footer = () => {
+  const { personal } = useContent();
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -20,10 +22,10 @@ const Footer = () => {
             variants={fadeIn}
           >
             <h3 className="text-2xl font-display font-bold text-gradient mb-3">
-              {PERSONAL_INFO.name}
+              {personal.name}
             </h3>
             <p className="text-dark-300 text-sm leading-relaxed">
-              {PERSONAL_INFO.title}
+              {personal.title}
             </p>
           </motion.div>
 
@@ -72,21 +74,21 @@ const Footer = () => {
             <ul className="space-y-2 text-sm text-dark-300">
               <li>
                 <a
-                  href={`mailto:${PERSONAL_INFO.email}`}
+                  href={`mailto:${personal.email}`}
                   className="hover:text-primary-400 transition-colors"
                 >
-                  {PERSONAL_INFO.email}
+                  {personal.email}
                 </a>
               </li>
               <li>
                 <a
-                  href={`tel:${PERSONAL_INFO.phone1}`}
+                  href={`tel:${personal.phone1}`}
                   className="hover:text-primary-400 transition-colors"
                 >
-                  {PERSONAL_INFO.phone1}
+                  {personal.phone1}
                 </a>
               </li>
-              <li className="text-dark-400">{PERSONAL_INFO.location}</li>
+              <li className="text-dark-400">{personal.location}</li>
             </ul>
           </motion.div>
         </div>
@@ -95,7 +97,7 @@ const Footer = () => {
         <div className="border-t border-white/5 pt-8">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-dark-400 text-sm text-center sm:text-left">
-              © {new Date().getFullYear()} {PERSONAL_INFO.name}. All rights
+              © {new Date().getFullYear()} {personal.name}. All rights
               reserved.
             </p>
             <p className="text-dark-400 text-sm flex items-center gap-1">
