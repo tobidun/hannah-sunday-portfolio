@@ -40,7 +40,7 @@ const Portfolio = () => {
           variants={staggerContainer}
         >
           {/* Section Header */}
-          <motion.div variants={staggerItem} className="text-center mb-16">
+          <motion.div variants={staggerItem} className="text-center mb-10 sm:mb-16">
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold mb-4">
               My <span className="text-gradient-premium">Portfolio</span>
             </h2>
@@ -54,13 +54,13 @@ const Portfolio = () => {
           {/* Filter Buttons */}
           <motion.div
             variants={staggerItem}
-            className="flex flex-wrap justify-center gap-3 mb-12"
+            className="flex flex-nowrap sm:flex-wrap justify-start sm:justify-center gap-2 sm:gap-3 mb-8 sm:mb-12 overflow-x-auto pb-2 px-1 sm:px-0 scrollbar-hide"
           >
             {categories.map((category) => (
               <motion.button
                 key={category}
                 onClick={() => setFilter(category)}
-                className={`px-6 py-2.5 rounded-full font-medium transition-all ${
+                className={`shrink-0 px-4 sm:px-6 py-2.5 rounded-full text-sm sm:text-base font-medium transition-all ${
                   filter === category
                     ? "bg-gradient-secondary text-white shadow-lg font-bold"
                     : "glass-card text-dark-200 hover:text-white hover:bg-white/5"
@@ -76,7 +76,7 @@ const Portfolio = () => {
           {/* Portfolio Grid */}
           <motion.div
             layout
-            className="grid sm:grid-cols-2 lg:grid-cols-2 gap-8 lg:gap-10 max-w-6xl mx-auto"
+            className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-8 lg:gap-10 max-w-6xl mx-auto"
           >
             <AnimatePresence mode="popLayout">
               {filteredItems.map((item, index) => (
@@ -102,7 +102,7 @@ const Portfolio = () => {
                 >
                   <div className="glass-card rounded-3xl overflow-hidden h-full border border-white/5 group-hover:border-primary-500/30 transition-colors duration-500 relative">
                     {/* Image Area */}
-                    <div className="relative aspect-[4/5] sm:aspect-[4/3] bg-dark-900 overflow-hidden">
+                    <div className="relative aspect-[4/5] sm:aspect-[4/3] min-h-[280px] sm:min-h-0 bg-dark-900 overflow-hidden">
                       {item.images && item.images.length > 0 ? (
                         <Swiper
                           modules={[Pagination, Navigation]}
@@ -152,14 +152,14 @@ const Portfolio = () => {
                       ) : null}
 
                       {/* Overlay Content */}
-                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-dark-950 via-dark-950/80 to-transparent flex flex-col justify-end p-6 sm:p-8 pt-24 transition-transform duration-500 z-10 pointer-events-none">
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-dark-950 via-dark-950/80 to-transparent flex flex-col justify-end p-4 sm:p-8 pt-20 sm:pt-24 transition-transform duration-500 z-10 pointer-events-none">
                         <div className="text-sm font-bold text-primary-400 mb-2 tracking-wider uppercase">
                           {item.category}
                         </div>
-                        <h3 className="text-2xl font-display font-bold text-white mb-2 group-hover:text-gradient-premium transition-all">
+                        <h3 className="text-xl sm:text-2xl font-display font-bold text-white mb-2 group-hover:text-gradient-premium transition-all">
                           {item.title}
                         </h3>
-                        <div className="flex flex-wrap gap-2 mt-4 transition-opacity duration-500 delay-100">
+                        <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-3 sm:mt-4 transition-opacity duration-500 delay-100">
                           {item.tags.slice(0, 3).map((tag) => (
                             <span
                               key={tag}
@@ -186,34 +186,36 @@ const Portfolio = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-dark-900/90 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 w-full max-w-[100vw] overflow-x-hidden bg-dark-900/90 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
             onClick={() => setSelectedProject(null)}
           >
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              className="glass rounded-3xl max-w-5xl w-full p-8 relative max-h-[90vh] overflow-y-auto"
+              initial={{ y: 32, scale: 0.98, opacity: 0 }}
+              animate={{ y: 0, scale: 1, opacity: 1 }}
+              exit={{ y: 32, scale: 0.98, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 340, damping: 32 }}
+              className="glass rounded-t-3xl sm:rounded-3xl max-w-5xl w-full max-w-[100vw] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-8 relative max-h-[92dvh] sm:max-h-[90vh] overflow-x-hidden overflow-y-auto overscroll-contain"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Close Button */}
               <button
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 z-10 p-2 glass glass-hover rounded-full"
+                aria-label="Close project"
+                className="sticky float-right top-0 z-30 ml-auto -mt-1 -mr-1 flex h-10 w-10 items-center justify-center glass glass-hover rounded-full shadow-md"
               >
                 <X className="w-5 h-5" />
               </button>
 
               {/* Content */}
-              <div className="grid md:grid-cols-2 gap-8 items-start mt-4">
-                <div className="order-2 md:order-1">
+              <div className="grid min-w-0 grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 items-start mt-2 sm:mt-4 w-full">
+                <div className="order-1 md:order-1">
                   <div className="text-sm text-primary-400 font-medium mb-2">
                     {selectedProject.category}
                   </div>
-                  <h3 className="text-3xl font-display font-bold text-gradient mb-4">
+                  <h3 className="text-2xl sm:text-3xl font-display font-bold text-gradient mb-4">
                     {selectedProject.title}
                   </h3>
-                  <p className="text-dark-200 leading-relaxed mb-6">
+                  <p className="text-sm sm:text-base text-dark-200 leading-relaxed mb-5 sm:mb-6">
                     {selectedProject.description}
                   </p>
 
@@ -222,7 +224,7 @@ const Portfolio = () => {
                     {selectedProject.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-4 py-2 glass text-dark-200 text-sm rounded-full"
+                        className="px-3 sm:px-4 py-1.5 sm:py-2 glass text-dark-200 text-xs sm:text-sm rounded-full"
                       >
                         {tag}
                       </span>
@@ -231,23 +233,23 @@ const Portfolio = () => {
                 </div>
 
                 {/* Media */}
-                <div className="order-1 md:order-2 w-full space-y-6">
+                <div className="order-2 md:order-2 w-full min-w-0 space-y-4 sm:space-y-6">
                   {selectedProject.video && (
-                    <div className="w-full rounded-2xl overflow-hidden glass p-2">
+                    <div className="w-full rounded-xl sm:rounded-2xl overflow-hidden glass p-1.5 sm:p-2">
                       <video
                         src={selectedProject.video}
                         controls
                         autoPlay
                         muted
                         loop
-                        className="w-full h-auto rounded-xl max-h-[40vh] object-contain bg-black/50"
+                        className="w-full h-auto max-h-[34vh] sm:max-h-[40vh] rounded-lg sm:rounded-xl object-contain bg-black/50"
                       />
                     </div>
                   )}
 
                   {selectedProject.images &&
                   selectedProject.images.length > 0 ? (
-                    <div className="w-full rounded-2xl overflow-hidden glass p-2">
+                    <div className="w-full rounded-xl sm:rounded-2xl overflow-hidden glass p-1.5 sm:p-2">
                       <Swiper
                         modules={[Pagination, Navigation]}
                         pagination={{ clickable: true }}
@@ -257,7 +259,7 @@ const Portfolio = () => {
                         }}
                         spaceBetween={10}
                         slidesPerView={1}
-                        className="w-full rounded-xl bg-black/50 aspect-[4/3]"
+                        className="w-full min-w-0 max-w-full rounded-lg sm:rounded-xl bg-black/50 aspect-[16/10] sm:aspect-[4/3]"
                       >
                         {selectedProject.images.map((img, idx) => (
                           <SwiperSlide
@@ -271,20 +273,20 @@ const Portfolio = () => {
                             />
                           </SwiperSlide>
                         ))}
-                        <button className="swiper-button-prev modal-prev !w-10 !h-10">
+                        <button className="swiper-button-prev modal-prev !w-8 !h-8 sm:!w-10 sm:!h-10">
                           <ChevronLeft className="w-6 h-6" />
                         </button>
-                        <button className="swiper-button-next modal-next !w-10 !h-10">
+                        <button className="swiper-button-next modal-next !w-8 !h-8 sm:!w-10 sm:!h-10">
                           <ChevronRight className="w-6 h-6" />
                         </button>
                       </Swiper>
                     </div>
                   ) : selectedProject.image ? (
-                    <div className="w-full rounded-2xl overflow-hidden glass p-2">
+                    <div className="w-full rounded-xl sm:rounded-2xl overflow-hidden glass p-1.5 sm:p-2">
                       <img
                         src={selectedProject.image}
                         alt={selectedProject.title}
-                        className="w-full aspect-[4/3] object-cover rounded-xl"
+                        className="w-full aspect-[16/10] sm:aspect-[4/3] object-cover rounded-lg sm:rounded-xl"
                       />
                     </div>
                   ) : null}

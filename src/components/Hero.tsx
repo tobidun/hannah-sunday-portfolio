@@ -41,7 +41,15 @@ const Hero = () => {
             variants={staggerItem}
             className="inline-flex items-center gap-2 px-3 py-1.5 glass-card rounded-full mb-6 border-primary-500/30"
           >
-            <Sparkles className="w-3 h-3 text-primary-400" />
+            {personal.image ? (
+              <img
+                src={personal.image}
+                alt=""
+                className="h-5 w-5 rounded-full object-cover object-top"
+              />
+            ) : (
+              <Sparkles className="w-3 h-3 text-primary-400" />
+            )}
             <span className="text-xs font-bold uppercase tracking-wider text-dark-100">
               {hero.badge}
             </span>

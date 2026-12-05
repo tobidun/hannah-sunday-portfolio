@@ -6,6 +6,7 @@ export const PERSONAL_INFO = {
   email: "hannahsunday250@gmail.com",
   phone1: "08030460271",
   phone2: "08103912321",
+  image: "/hannah-sunday.jpg",
   bio: "I'm a passionate social media manager and digital marketing expert specializing in creating compelling brand narratives and driving engagement across digital platforms. With a proven track record in content strategy, campaign management, and brand growth, I help businesses amplify their online presence and connect with their target audience.",
 };
 

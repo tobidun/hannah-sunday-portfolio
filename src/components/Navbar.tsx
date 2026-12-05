@@ -59,7 +59,11 @@ const Navbar = () => {
             whileHover={{ scale: 1.05, rotate: 5 }}
             whileTap={{ scale: 0.95 }}
           >
-            HS
+            <img
+              src="/hannah-sunday.jpg"
+              alt="Hannah Sunday"
+              className="h-12 w-12 rounded-full border-2 border-white/80 object-cover object-top shadow-md"
+            />
           </motion.a>
 
           {/* Desktop Navigation */}

@@ -9,10 +9,11 @@ import {
   Facebook,
   Send,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { staggerContainer, staggerItem, scaleIn } from "../utils/animations";
 import { useContent } from "../context/ContentContext";
 
-const iconMap: Record<string, any> = {
+const iconMap: Record<string, LucideIcon> = {
   Linkedin,
   Twitter,
   Instagram,

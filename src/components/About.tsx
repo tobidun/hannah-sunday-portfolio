@@ -36,14 +36,20 @@ const About = () => {
                 <div className="absolute inset-0 glass rounded-3xl -rotate-3" />
 
                 {/* Main Content Box */}
-                <div className="relative glass rounded-3xl p-8 h-full flex flex-col justify-center items-center text-center">
-                  <div className="w-32 h-32 bg-gradient-primary rounded-full flex items-center justify-center mb-6">
-                    <span className="text-5xl font-display font-bold text-white">
-                      {personal.name
-                        .split(" ")
-                        .map((n) => n[0])
-                        .join("")}
-                    </span>
+                <div className="relative glass rounded-3xl p-5 sm:p-8 h-full flex flex-col justify-center items-center text-center">
+                  <div className="mb-5 sm:mb-6 h-32 w-32 sm:h-40 sm:w-40 shrink-0 overflow-hidden rounded-full border-4 border-white/70 bg-slate-100 shadow-xl aspect-square">
+
+                    {personal.image ? (
+                      <img
+                        src={personal.image}
+                        alt={personal.name}
+                        className="h-full w-full object-cover object-[center_18%]"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-gradient-primary text-5xl font-display font-bold text-white">
+                        {personal.name.split(" ").map((n) => n[0]).join("")}
+                      </div>
+                    )}
                   </div>
                   <h3 className="text-2xl font-display font-bold text-gradient mb-2">
                     {personal.name}

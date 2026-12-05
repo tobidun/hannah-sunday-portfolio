@@ -1,3 +1,5 @@
+"use client";
+
 import { useCallback, useEffect, useState } from "react";
 import { BarChart3, ExternalLink, FolderKanban, LayoutDashboard, Menu, Settings, UploadCloud, X } from "lucide-react";
 import type { PortfolioRecord, SiteContent } from "../context/ContentContext";
@@ -28,9 +30,9 @@ const Admin = () => {
   const [uploading, setUploading] = useState(false);
   const [contentTab, setContentTab] = useState("profile");
   const [activePage, setActivePage] = useState(
-    window.location.pathname === "/admin/content"
+    typeof window !== "undefined" && window.location.pathname === "/admin/content"
       ? "content"
-      : window.location.pathname === "/admin/projects"
+      : typeof window !== "undefined" && window.location.pathname === "/admin/projects"
         ? "projects"
         : "overview"
   );
@@ -183,6 +185,42 @@ const Admin = () => {
     }
   };
 
+  const uploadProfileImage = async (files: FileList | null) => {
+    if (!files?.length) return;
+    setUploading(true);
+
+    try {
+      const configResponse = await fetch("/api/admin/cloudinary/signature");
+      if (!configResponse.ok) {
+        const data = await configResponse.json();
+        throw new Error(data.error || "Could not prepare image upload.");
+      }
+      const config = await configResponse.json();
+      const form = new FormData();
+      form.append("file", files[0]);
+      form.append("api_key", config.apiKey);
+      form.append("timestamp", String(config.timestamp));
+      form.append("signature", config.signature);
+      form.append("folder", config.folder);
+
+      const response = await fetch(
+        `https://api.cloudinary.com/v1_1/${config.cloudName}/image/upload`,
+        { method: "POST", body: form }
+      );
+      if (!response.ok) throw new Error("Profile image upload failed.");
+      const data = await response.json();
+      setContent((current) => current ? {
+        ...current,
+        personal: { ...current.personal, image: data.secure_url },
+      } : current);
+      showToast("success", "Profile image uploaded.");
+    } catch (error) {
+      showToast("error", error instanceof Error ? error.message : "Profile image upload failed.");
+    } finally {
+      setUploading(false);
+    }
+  };
+
   const deleteProject = async (id: number) => {
     if (!content) return;
     const response = await fetch(`/api/admin/portfolio/${id}`, { method: "DELETE" });
@@ -207,9 +245,11 @@ const Admin = () => {
       <main className="min-h-screen bg-slate-100 flex items-center justify-center px-4">
         <form onSubmit={login} className="glass-card w-full max-w-md rounded-2xl p-8 box-border">
           <div className="mb-6 flex items-center gap-3">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-primary text-lg font-display font-bold text-white shadow-lg">
-              HS
-            </div>
+            <img
+              src={content?.personal.image || "/hannah-sunday.jpg"}
+              alt="Hannah Sunday"
+              className="h-12 w-12 shrink-0 rounded-xl border-2 border-slate-100 object-cover object-top shadow-lg"
+            />
             <div>
               <h1 className="text-2xl font-display font-bold text-dark-50">Portfolio Admin</h1>
               <p className="text-sm text-dark-300">Hannah Sunday</p>
@@ -255,7 +295,11 @@ const Admin = () => {
       <aside className={`fixed inset-y-0 left-0 z-40 w-64 border-r border-slate-200 bg-white px-4 py-5 transition-transform lg:translate-x-0 ${mobileNavOpen ? "translate-x-0" : "-translate-x-full"}`}>
         <div className="mb-8 flex items-center justify-between px-2">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-primary text-sm font-display font-bold text-white">HS</div>
+            <img
+              src={content?.personal.image || "/hannah-sunday.jpg"}
+              alt="Hannah Sunday"
+              className="h-11 w-11 shrink-0 rounded-lg border-2 border-slate-100 object-cover object-top shadow-sm"
+            />
             <div>
               <div className="font-display font-bold">Hannah Sunday</div>
               <div className="text-xs text-slate-500">Portfolio Admin</div>
@@ -366,6 +410,32 @@ const Admin = () => {
               <div>
                 <h2 className="text-xl font-display font-bold mb-1">Profile</h2>
                 <p className="text-sm text-slate-500 mb-6">Personal details shown across the portfolio.</p>
+                <div className="mb-6 flex flex-col gap-4 rounded-xl border border-slate-200 p-4 sm:flex-row sm:items-center">
+                  <div className="h-24 w-24 shrink-0 overflow-hidden rounded-full border-4 border-slate-100 bg-slate-100 shadow-sm">
+                    {content.personal.image ? (
+                      <img src={content.personal.image} alt="Profile preview" className="h-full w-full object-cover object-top" />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-gradient-primary text-xl font-bold text-white">HS</div>
+                    )}
+                  </div>
+                  <div className="flex-1 space-y-3">
+                    <label className="cursor-pointer">
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        className="hidden"
+                        onChange={(event) => uploadProfileImage(event.target.files)}
+                        disabled={uploading}
+                      />
+                      <span className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-50">
+                        <UploadCloud className="h-4 w-4" />
+                        {uploading ? "Uploading..." : "Upload Portrait"}
+                      </span>
+                    </label>
+                    <Field label="Profile Image URL" value={content.personal.image || ""} onChange={(value) => setContent({ ...content, personal: { ...content.personal, image: value } })} />
+                  </div>
+                </div>
+
                 <div className="grid md:grid-cols-2 gap-5">
                   <Field label="Name" value={content.personal.name} onChange={(value) => setContent({ ...content, personal: { ...content.personal, name: value } })} />
                   <Field label="Title" value={content.personal.title} onChange={(value) => setContent({ ...content, personal: { ...content.personal, title: value } })} />
